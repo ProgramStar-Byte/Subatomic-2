@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subatomic - File Format Changer</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/x-icon" href="code_xml_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Lexend:wght@100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+   <!-- Microsoft Clarity Tracking Code  --> 
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "z19458olcl");
+  </script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo"><a href="Test.com - Home.html">Subatomic</a></div>
+    <nav class="nav-links">
+      <a href="Test.com - Home.html">Home</a>
+      <a href="Test.com - Stocks.html">Sub.stocks</a>
+      <a href="301.html">Sub.learn</a>
+      <a href="Test.com - FFC.html" class="active">File Format Changer</a>
+      <a href="Test.com - ICE - HTML.html">Integrated Code Editor (HTML)</a>
+      <a href="Test.com - ICE - Python.html">Integrated Code Editor (Python)</a>
+      <a href="Media/Test.com - Docs.html">Docs</a>
+      <a href="Media/Test.com - Docs.html#contacting-us">Contact</a>
+    </nav>
+  </header>
+
+  <main class="ffc-container">
+    <div class="drop-zone" id="drop-zone">
+      <h2>Image File Format Changer</h2>
+      <p>Supports PNG, JPG, WEBP, and BMP</p>
+      
+      <input type="file" id="file-input" accept="image" hidden>
+      <button type="button" onclick="document.getElementById('file-input').click()">Browse File</button>
+
+      <div class="file-info" id="file-info">
+        <p><strong>Selected File:</strong> <span id="file-name">None</span></p>
+      </div>
+
+      <div class="controls">
+        <label for="format-select">Convert to:</label>
+        <select id="format-select">
+          <option value="image/jpeg">JPEG (.jpg)</option>
+          <option value="image/png">PNG (.png)</option>
+          <option value="image/webp">WEBP (.webp)</option>
+        </select>
+        <button id="convert-btn" disabled>Change Format</button>
+      </div>
+    </div>
+  </main>
+
+<main class="ffc-container">
+  <div class="drop-zone" id="dropZone">
+  <h2>Video File Format Changer</h2>
+  <p>Supports MP4, WEBM, MOV, and AVI</p>
+  
+  <!-- File Drop Zone / Input -->
+  <div class="drop-zone" id="dropZone">
+    <input type="file" id="videoInput" accept="video" style="display: none;">
+    <button type="button" style="margin-bottom: 0.5rem;" onclick="document.getElementById('videoInput').click()">Browse Video</button>
+    <p id="fileNameDisplay" style="margin-bottom: 0.5rem;">Drag and drop your video file here</p>
+  </div>
+
+  <!-- Video Preview & Conversion Options -->
+  <div class="controls">
+    <video id="videoPreview" controls style="display: none;"></video>
+      <label for="outputFormat">Convert to:</label>
+      <select id="outputFormat">
+        <option value="video/mp4">MP4 (.mp4)</option>
+        <option value="video/webm">WEBM (.webm)</option>
+      </select>
+      <button type="button" id="convertBtn" class="action-btn" onclick="convertVideo()">Convert & Download</button>
+  </div>
+  <p id="statusMessage" style="margin-top: 1rem; margin-bottom: 0rem;"></p>
+</div>
+</main>
+
+  <footer id="footer">
+    &copy; 2026 Subatomic. All rights reserved <br> Contact — <a href="mailto:info.subatomic@gmail.com">info.subatomic@gmail.com</a> <br> Discord — <a href="https://discord.gg/8VHFXjtqk" target="_blank">Lily Grows Discord</a> <br> Instagram — <a href="https://www.instagram.com/lily.grows.official/" target="_blank">Lily Grows Instagram</a> <br> Version — 0.7.1
+  </footer>
+
+  <script>
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('file-input');
+    const fileNameDisplay = document.getElementById('file-name');
+    const fileInfo = document.getElementById('file-info');
+    const convertBtn = document.getElementById('convert-btn');
+    const formatSelect = document.getElementById('format-select');
+
+    let loadedImage = null;
+    let selectedFile = null;
+
+    // Prevent the browser from opening dropped files directly.
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach((eventName) => {
+      dropZone.addEventListener(eventName, e => { e.preventDefault(); e.stopPropagation(); });
+    });
+
+    ['dragenter', 'dragover'].forEach((eventName) => {
+      dropZone.addEventListener(eventName, () => dropZone.classList.add('dragover'));
+    });
+    ['dragleave', 'drop'].forEach((eventName) => {
+      dropZone.addEventListener(eventName, () => dropZone.classList.remove('dragover'));
+    });
+
+    dropZone.addEventListener('drop', (event) => {
+      const files = event.dataTransfer.files;
+      if (files.length) handleFile(files[0]);
+    });
+
+    fileInput.addEventListener('change', (event) => {
+      if (event.target.files.length) handleFile(event.target.files[0]);
+    });
+
+    // Process uploaded file
+    function handleFile(file) {
+      if (!file.type.startsWith('image/')) {
+        alert('Please select a valid image file.');
+        return;
+      }
+      selectedFile = file;
+      fileNameDisplay.textContent = file.name;
+      fileInfo.style.display = 'block';
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        loadedImage = new Image();
+        loadedImage.onload = () => { convertBtn.disabled = false; };
+        loadedImage.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Convert and trigger download via Canvas
+    convertBtn.addEventListener('click', () => {
+      if (!loadedImage) return;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = loadedImage.width;
+      canvas.height = loadedImage.height;
+
+      const ctx = canvas.getContext('2d');
+      // Set white background for translucent PNGs converted to JPEG
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(loadedImage, 0, 0);
+
+      const targetMime = formatSelect.value;
+      const extension = targetMime.split('/')[1];
+      const newFileName = selectedFile.name.substring(0, selectedFile.name.lastIndexOf('.')) + '.' + extension;
+
+      const convertedDataUrl = canvas.toDataURL(targetMime, 0.92);
+
+      // Trigger automatic file download
+      const downloadLink = document.createElement('a');
+      downloadLink.href = convertedDataUrl;
+      downloadLink.download = newFileName;
+      downloadLink.click();
+    });
+
+  const videoInput = document.getElementById('videoInput');
+  const videoPreview = document.getElementById('videoPreview');
+  const converterControls = document.getElementById('converterControls');
+  const VidfileNameDisplay = document.getElementById('fileNameDisplay');
+  const statusMessage = document.getElementById('statusMessage');
+
+  let VidselectedFile = null;
+
+  videoInput.addEventListener('change', function(event) {
+    const file = event.target.files[0];
+    if (file) {
+      VidselectedFile = file;
+      VidfileNameDisplay.textContent = file.name;
+      
+      // Load preview
+      const fileURL = URL.createObjectURL(file);
+      videoPreview.src = fileURL;
+      converterControls.style.display = 'block';
+      statusMessage.textContent = '';
+    }
+  });
+
+  async function convertVideo() {
+    if (!VidselectedFile) return;
+
+    const targetFormat = document.getElementById('outputFormat').value;
+    statusMessage.textContent = "Processing and converting your video...";
+
+    try {
+      // Play the video silently in an offscreen or mock pipeline using MediaRecorder
+      const stream = videoPreview.captureStream ? videoPreview.captureStream() : videoPreview.mozCaptureStream();
+      
+      if (!stream) {
+        alert("Browser streaming not supported for this format. Try converting via server or WebM codec.");
+        return;
+      }
+
+      const recordedChunks = [];
+      const mediaRecorder = new MediaRecorder(stream, { mimeType: targetFormat });
+
+      mediaRecorder.ondataavailable = function(event) {
+        if (event.data.size > 0) {
+          recordedChunks.push(event.data);
+        }
+      };
+
+      mediaRecorder.onstop = function() {
+        const blob = new Blob(recordedChunks, { type: targetFormat });
+        const url = URL.createObjectURL(blob);
+        
+        // Trigger automatic download
+        const a = document.createElement('a');
+        a.style.display = 'none';
+        a.href = url;
+        a.download = `converted-video.${targetFormat === 'video/mp4' ? 'mp4' : 'webm'}`;
+        document.body.appendChild(a);
+        a.click();
+        
+        window.URL.revokeObjectURL(url);
+        statusMessage.textContent = "Conversion complete! File downloaded successfully.";
+      };
+
+      // Start recording the playback stream
+      mediaRecorder.start();
+      videoPreview.currentTime = 0;
+      videoPreview.play();
+
+      // Stop recording automatically when the video finishes playing
+      videoPreview.onended = function() {
+        mediaRecorder.stop();
+      };
+
+    } catch (error) {
+      console.error(error);
+      statusMessage.textContent = "Conversion failed. Try a smaller file or standard browser format.";
+    }
+  }
+  </script>
+
+</body>
+</html>

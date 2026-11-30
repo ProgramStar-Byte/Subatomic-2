@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black and White Logos</title>
+    
+    <!-- Link to Font Awesome CDN for the icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    
+    <style>
+        /* Default Dark Theme */
+:root {
+  --bg-color: #0f0f13;
+  --panel-bg: #181825;
+  --text-color: #cdd6f4;
+  --accent-color: #00ff00;
+  --border-color: #313244;
+}
+
+/* Light Theme Overrides */
+[data-theme="light"] {
+  --bg-color: #f4f4f9;
+  --panel-bg: #ffffff;
+  --text-color: #222222;
+  --accent-color: #00875a;
+  --border-color: #d1d5db;
+}
+
+/* Apply variables to your elements */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.panel, .toc-sidebar {
+  background-color: var(--panel-bg);
+  border: 1px solid var(--border-color);
+}
+    </style>
+</head>
+<body>
+    <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme">
+        🌓 Theme
+    </button>
+    <script>
+        const themeToggleBtn = document.getElementById('theme-toggle');
+const htmlElement = document.documentElement;
+
+// Check for saved user preference on load
+const currentTheme = localStorage.getItem('theme') || 'dark';
+htmlElement.setAttribute('data-theme', currentTheme);
+
+themeToggleBtn.addEventListener('click', () => {
+  let theme = htmlElement.getAttribute('data-theme');
+  
+  if (theme === 'dark') {
+    htmlElement.setAttribute('data-theme', 'light');
+    localStorage.setItem('theme', 'light');
+  } else {
+    htmlElement.setAttribute('data-theme', 'dark');
+    localStorage.setItem('theme', 'dark');
+  }
+});
+    </script>
+</body>
+</html>

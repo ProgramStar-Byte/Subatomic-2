@@ -1,0 +1,315 @@
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #0a0c10;
+      color: #e6edf3;
+    }
+
+    a {
+      color: #00ff66;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Navigation Bar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background-color: #161b22;
+      border-bottom: 1px solid #30363d;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+
+      /* The standard translucent background */
+      background: rgba(255, 255, 255, 0.1); 
+      
+      /* The frosted glass blur effect */
+      backdrop-filter: blur(12px); 
+      -webkit-backdrop-filter: blur(12px); /* Safari support */
+      
+      /* Subtle drop shadow for depth */
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3); 
+    }
+
+    .logo {
+      font-size: clamp(1rem, 1.5rem, 2rem);
+      font-weight: bold;
+      color: #00ff66;
+      font-family: "JetBrains Mono", monospace;
+      margin-right: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      font-family: Lexend, sans-serif;
+      font-size: clamp(0.7rem, 1.2vw, 0.95rem);
+    }
+
+    .nav-links a {
+      font-size: clamp(0.7rem, 1.2vw, 0.95rem);
+      white-space: nowrap;
+      color: #c9d1d9;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #00ff66;
+      border-bottom: 2px solid #00ff66;
+      padding-bottom: 2px;
+      text-decoration: none;
+    }
+
+    .header-section {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin-top: 12%;
+      margin-bottom: 12%;
+    }
+
+    .site-title {
+      z-index: 1;
+      font-size: clamp(2rem, 4.5rem, 4.5rem);
+      font-weight: bold;
+      background: linear-gradient(45deg, #30852d, #00ff66, #30852d);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      font-family: "JetBrains Mono", monospace;
+      text-align: center;
+      margin: auto;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .site-title:hover {
+      transform: scale(1.07); 
+      filter: brightness(1.2);
+    }
+
+    .site-description {
+      z-index: 1;
+      font-size: clamp(0.8rem, 1.25rem, 1.5rem);
+      color: #ffffff;
+      font-family: Lexend, sans-serif;
+      text-align: center;
+      margin: auto;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    
+    .site-description:hover {
+      transform: scale(1.07);
+      filter: brightness(1.2);
+    }
+
+    video {
+      width: 100%;
+      max-width: 800px;
+      border-radius: 6.5px;
+      margin: 1rem auto;
+      display: block;
+    }
+
+    .docs-layout {
+      display: flex;
+      gap: 0px;
+      align-items: flex-start; /* Aligns both columns to the top */
+    }
+
+    .toc {
+      flex: 0 0 280px; /* Fixed width for the sidebar */
+      flex-wrap: wrap;
+      position: sticky;
+      top: 80px; /* Distance from the top of the viewport when scrolling */
+      z-index: 1000; /* Ensure it stays above other content */
+      max-height: calc(100vh - 40px); /* Prevents it from overflowing tall viewports */
+      overflow-y: auto; /* Adds a scrollbar inside TOC if it's too long */
+      background-color: rgba(22, 27, 34, 0.3); /* Matches your dark theme */
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      padding: 20px;
+      max-width: 400px;
+      margin: 0px 20px;
+    }
+
+    .toc h2 {
+      color: #00ff66;
+      font-family: "JetBrains Mono", monospace;
+      margin-bottom: 1rem;
+    }
+
+    .toc p {
+      color: #c9d1d9;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      font-family: Lexend, sans-serif;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      padding: 0 1.5rem;
+      display: block;
+      flex: 1;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .container h2 {
+      color: #00ff66;
+      font-family: "JetBrains", monospace;
+      margin: 0 0 1rem;
+    }
+
+    .container p {
+      line-height: 1.6;
+      font-family: Lexend, sans-serif;
+    }
+
+    /* Sections */
+    section {
+      background-color: rgba(22, 27, 34, 0.3);
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.5s ease-in-out;
+      
+      /* The frosted glass blur effect */
+      backdrop-filter: blur(12px); 
+      -webkit-backdrop-filter: blur(12px); /* Safari support */
+      
+      /* Subtle drop shadow for depth */
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3); 
+    }
+
+    h2 {
+      color: #00ff66;
+      font-family: JetBrains Mono, monospace;
+      margin-bottom: 0.75rem;
+      font-size: 1.3rem;
+      scroll-margin-top: 95px;
+    }
+    
+    li {
+      margin-left: 2rem;
+      color: #00ff66;
+      list-style-type: circle;
+      font-family: Lexend, sans-serif;
+      text-decoration: none;
+    }
+
+    /* Articles */
+    .article {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid #21262d;
+    }
+
+    .article:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .article h3 {
+      color: #ffffff;
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+      scroll-margin-top: 95px;
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .article-try {
+      color: #00ff66;
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+      font-family: Lexend, monospace;
+    }
+
+    .article p {
+      color: #c9d1d9;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      font-family: Lexend, sans-serif;
+    }
+
+    .under-development-tag {
+      display: inline-block;
+      background-color: #ff4e26;
+      color: white;
+      font-size: 12px;
+      padding: 0.2rem 0.5rem;
+      margin-bottom: 15px;
+      border-radius: 3px;
+      font-family: Lexend, sans-serif;
+    }
+
+    .approved-tag {
+      display: inline-block;
+      background-color: #047b34;
+      color: white;
+      font-size: 12px;
+      padding: 0.2rem 0.5rem;
+      margin-bottom: 15px;
+      border-radius: 3px;
+      font-family: Lexend, sans-serif;
+    }
+
+    .conceptualized-tag {
+      display: inline-block;
+      background-color: #ff4d4d;
+      color: white;
+      font-size: 12px;
+      padding: 0.2rem 0.5rem;
+      margin-bottom: 15px;
+      border-radius: 3px;
+      font-family: Lexend, sans-serif;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      border-radius: 6px;
+      margin: 0.5rem;
+    }
+
+    /* Animations */
+
+    @keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px); /* Starts 30px lower */
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);    /* Moves to original position */
+          }
+    }
+
+    section:nth-of-type(1) { animation-delay: 0s; }
+    section:nth-of-type(2) { animation-delay: 0.2s; }
+    section:nth-of-type(3) { animation-delay: 0.4s; }
+
+    footer {
+      text-align: center;
+      color: #8b949e;
+      font-size: 0.85rem;
+      font-family: Lexend, sans-serif;
+      margin-top: 1rem;
+      margin-bottom: 2rem;
+    }
