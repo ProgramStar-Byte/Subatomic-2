@@ -128,7 +128,7 @@
   <script>
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx8mnBO5ci3S_cHCMqRJSv7EoQL47T_87W-uQ0RV2PcGbVkO6japCFUO-HV3m43RahQtA/exec';
 
-  document.getElementById('newsletter-form').addEventListener('submit', async function(e) {
+   document.getElementById('newsletter-form').addEventListener('submit', async function(e) {
     e.preventDefault();
 
     const statusText = document.getElementById('subscription-status');
@@ -155,15 +155,6 @@
     } catch (err) {
       statusText.innerText = 'Failed to submit. Check console for details.';
       console.error(err);
-    }
-  });
-
-  const header = document.querySelector('navbar');
-
-  // Listen for clicks anywhere on the header/sidebar
-  header.addEventListener('click', function(event) {
-    if (event.target === header) {
-      document.body.classList.remove('sidebar-active');
     }
   });
   </script>
